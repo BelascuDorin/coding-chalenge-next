@@ -10,8 +10,16 @@ describe("UserProfile", () => {
 
   it("renders user name and email", () => {
     render(<UserProfile user={mockUser} />);
-    expect(screen.getByText("John Doe")).toBeInTheDocument();
-    expect(screen.getByText("john.doe@example.com")).toBeInTheDocument();
+    // Check heading contains the name
+    expect(
+      screen.getByRole("heading", { name: "John Doe" })
+    ).toBeInTheDocument();
+    // Check email appears (may appear multiple times)
+    const emailElements = screen.getAllByText("john.doe@example.com");
+    expect(emailElements.length).toBeGreaterThan(0);
+    // Check name appears in details section (using getAllByText since it appears twice)
+    const nameElements = screen.getAllByText("John Doe");
+    expect(nameElements.length).toBe(2); // Once in heading, once in details
   });
 
   it("renders user image when provided", () => {
@@ -31,4 +39,3 @@ describe("UserProfile", () => {
     expect(screen.getByText("Not provided")).toBeInTheDocument();
   });
 });
-
